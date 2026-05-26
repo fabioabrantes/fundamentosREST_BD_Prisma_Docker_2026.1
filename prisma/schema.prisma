@@ -14,6 +14,26 @@ model User {
   name     String
   email    String   @unique
   password String
+  createAt DateTime @default(now())
+  updateAt DateTime @updatedAt
 
+  books Book[]
   @@map("users")
 }
+
+model Book{
+  id String @id @default(uuid())
+  title String @unique
+  author String @db.VarChar(200)
+  description String?
+
+  user User @relation(fields: [userIdFK], references: [id])
+  userIdFK String
+
+  createAt DateTime @default(now())
+  updateAt DateTime @updatedAt
+
+  @@map("books")
+  
+}
+
