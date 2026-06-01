@@ -7,8 +7,8 @@ type ParamsRouteType = {
 
 class DeleteUserController {
   async handle(request: Request, response: Response) {
-    const { id } = request.params as ParamsRouteType;
-
+    /* const { id } = request.params as ParamsRouteType; */
+    const id = request.userId;
     const result = await deleteUserUseCase.execute(id);
     if (result.status === 204) {
       return response.sendStatus(204);
