@@ -1,3 +1,5 @@
+import "./@types/express.d.ts";
+
 import express from "express";
 
 import registerUserController from "./controllers/registerUserController.ts";
@@ -18,10 +20,10 @@ server.post("/login", authenticateController.handle);
 
 //rotas do crud usuário
 server.post("/users", registerUserController.handle);
-server.get("/users", verifyToken,getUserAllController.handle);
-server.get("/users/:id",verifyToken, getUserByIdController.handle);
-server.put("/users/:id",verifyToken, updateUserController.handle);
-server.delete("/users",verifyToken, deleteUserController.handle);
+server.get("/users", verifyToken, getUserAllController.handle);
+server.get("/users/:id", verifyToken, getUserByIdController.handle);
+server.put("/users/:id", verifyToken, updateUserController.handle);
+server.delete("/users", verifyToken, deleteUserController.handle);
 
 server.listen(3333, () => {
   console.log("servidor online na porta 3333");
