@@ -1,15 +1,9 @@
 import type { UserEntity } from "../domain/User/entity/User.ts";
-import { prismaService, PrismaClient } from "../services/prisma.ts";
+import { prismaService } from "../services/prisma.ts";
 
 class UserRepositoryPrisma {
-  private prisma: PrismaClient;
-
-  constructor(prismaService: PrismaClient) {
-    this.prisma = prismaService;
-  }
-
   async findAll() {
-    const listUser = await this.prisma.user.findMany({
+    const listUser = await prismaService.user.findMany({
       select: { id: true, name: true, email: true, cpf: true },
       orderBy: { name: "asc" },
     });
@@ -17,7 +11,7 @@ class UserRepositoryPrisma {
   }
 
   async findById(id: string) {
-    return await this.prisma.user.findFirst({
+    return await prismaService.user.findFirst({
       where: {
         id,
       },
@@ -35,14 +29,14 @@ class UserRepositoryPrisma {
   }
 
   async findByCpf(cpf: string) {
-    return await this.prisma.user.findUnique({
+    return await prismaService.user.findUnique({
       where: {
         cpf,
       },
     });
   }
   async findByEmail(email: string) {
-    return await this.prisma.user.findUnique({
+    return await prismaService.user.findUnique({
       where: {
         email,
       },
@@ -76,12 +70,29 @@ class UserRepositoryPrisma {
   }
 
   async delete(id: string) {
-    await this.prisma.user.delete({
+    await prismaService.user.delete({
       where: {
         id,
       },
     });
   }
+
+  async updateAvatar(userId: string, avatar: string) {
+    const updatedAvatar = await prismaService.user.update({
+      where: {
+        id: userId,
+      },
+      data: {
+        avatar,
+      },
+      select: {
+        id: true,
+        name: true,
+        avatar: true,
+      },
+    });
+    return updatedAvatar;
+  }
 }
-export default new UserRepositoryPrisma(prismaService);
+export default new UserRepositoryPrisma();
 //
