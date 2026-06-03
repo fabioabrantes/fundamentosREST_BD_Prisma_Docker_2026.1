@@ -16,8 +16,10 @@ model User {
   password String
   createAt DateTime @default(now())
   updateAt DateTime @updatedAt
+  avatar    String?
 
   books Book[]
+  
   @@map("users")
 }
 

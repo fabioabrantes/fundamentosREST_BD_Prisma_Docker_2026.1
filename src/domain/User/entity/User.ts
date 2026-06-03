@@ -6,7 +6,6 @@ export type UserEntity = {
   cpf: string;
   email: string;
   password: string;
-
-  book?:BookEntity[];
-
+  avatar?: string;
+  book?: BookEntity[];
 };
